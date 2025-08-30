@@ -7,17 +7,20 @@ $waiter_id = $_SESSION['user']['id'];
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $table_id = $_POST['table_id'];
+    $table_id = (int)$_POST['table_id'];
     $menu_ids = $_POST['menu_id'];
     $quantities = $_POST['quantity'];
 
-    // Insert into restaurant_orders
-    $conn->query("INSERT INTO restaurant_orders (waiter_id, table_id, order_time, status) VALUES ($waiter_id, $table_id, NOW(), 'pending')");
+    // Insert into orders table (removed order_time)
+    $conn->query("INSERT INTO orders (waiter_id, table_id, status) VALUES ($waiter_id, $table_id, 'pending')");
+
     $order_id = $conn->insert_id;
 
-    // Insert items
+    // Insert items into order_items
     foreach ($menu_ids as $index => $menu_id) {
+        $menu_id = (int)$menu_id;
         $quantity = (int)$quantities[$index];
+
         if ($quantity > 0) {
             $conn->query("INSERT INTO order_items (order_id, menu_id, quantity) VALUES ($order_id, $menu_id, $quantity)");
         }
@@ -29,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Fetch table list and menu list
 $tables = $conn->query("SELECT * FROM restaurant_tables");
-$menu = $conn->query("SELECT * FROM menu");
+$menu = $conn->query("SELECT * FROM menu_items");
 ?>
 
 <?php include('../../includes/header.php'); ?>
@@ -49,7 +52,9 @@ $menu = $conn->query("SELECT * FROM menu");
         <h5>Select Items</h5>
         <?php while ($item = $menu->fetch_assoc()): ?>
             <div class="mb-2 row">
-                <div class="col-md-6"><?= $item['name'] ?> (₹<?= $item['price'] ?>)</div>
+                <div class="col-md-6">
+                    <?= htmlspecialchars($item['name']) ?> (₹<?= number_format($item['price'], 2) ?>)
+                </div>
                 <div class="col-md-2">
                     <input type="hidden" name="menu_id[]" value="<?= $item['id'] ?>">
                     <input type="number" name="quantity[]" class="form-control" min="0" placeholder="Qty">
