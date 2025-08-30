@@ -2,7 +2,8 @@
 require '../../config/db.php';
 require '../../includes/header.php';
 
-$result = $conn->query("SELECT * FROM menu ORDER BY created_at DESC");
+$result = $conn->query("SELECT * FROM menu_items ORDER BY id DESC");
+
 ?>
 
 <h3 class="mb-4">Food Menu</h3>

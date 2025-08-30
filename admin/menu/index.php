@@ -2,7 +2,7 @@
 require '../../config/db.php';
 require '../../includes/header.php';
 
-$result = $conn->query("SELECT * FROM menu ORDER BY id DESC");
+$result = $conn->query("SELECT * FROM menu_items ORDER BY id DESC");
 ?>
 
 <div class="d-flex justify-content-between mb-3">
@@ -15,7 +15,6 @@ $result = $conn->query("SELECT * FROM menu ORDER BY id DESC");
     <tr>
       <th>#</th>
       <th>Name</th>
-      <th>Category</th>
       <th>Price</th>
       <th>Description</th>
       <th>Image</th>
@@ -27,7 +26,7 @@ $result = $conn->query("SELECT * FROM menu ORDER BY id DESC");
       <tr>
         <td><?= $row['id'] ?></td>
         <td><?= htmlspecialchars($row['name']) ?></td>
-        <td><?= htmlspecialchars($row['category']) ?></td>
+        <!-- <td><?= htmlspecialchars($row['category']) ?></td> -->
         <td>₹<?= number_format($row['price'], 2) ?></td>
         <td><?= htmlspecialchars($row['description']) ?></td>
         <td>

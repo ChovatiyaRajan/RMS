@@ -11,7 +11,7 @@ if ($_SESSION['user']['role'] !== 'admin') {
 }
 
 // Count total orders
-$orderResult = $conn->query("SELECT COUNT(*) AS total_orders FROM restaurant_orders");
+$orderResult = $conn->query("SELECT COUNT(*) AS total_orders FROM orders");
 $orderCount = $orderResult->fetch_assoc()['total_orders'];
 
 // Count total menu items

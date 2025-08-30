@@ -1,20 +1,27 @@
 <?php
 require '../../config/db.php';
 
-$id = $_GET['id'];
+// Sanitize id
+$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
-// Optionally, delete image file too
-$res = $conn->query("SELECT image FROM menu WHERE id = $id");
-if ($row = $res->fetch_assoc()) {
-  if ($row['image']) {
-    $imagePath = "../../uploads/" . $row['image'];
-    if (file_exists($imagePath)) {
-      unlink($imagePath);
-    }
-  }
+if ($id <= 0) {
+    die("Invalid ID");
 }
 
-$conn->query("DELETE FROM menu WHERE id = $id");
+// First select image
+$res = $conn->query("SELECT image FROM menu_items WHERE id = $id");
+
+if ($res && $row = $res->fetch_assoc()) {
+    if (!empty($row['image'])) {
+        $imagePath = "../../uploads/" . $row['image'];
+        if (file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+    }
+}
+
+// Then delete row
+$conn->query("DELETE FROM menu_items WHERE id = $id");
 
 header("Location: index.php");
 exit();

@@ -10,7 +10,7 @@ if ($_SESSION['user']['role'] !== 'waiter') {
 
 $waiter_id = $_SESSION['user']['id'];
 
-$orderResult = $conn->query("SELECT COUNT(*) AS total_orders FROM restaurant_orders WHERE waiter_id = $waiter_id");
+$orderResult = $conn->query("SELECT COUNT(*) AS total_orders FROM orders WHERE waiter_id = $waiter_id");
 $orderCount = $orderResult->fetch_assoc()['total_orders'];
 ?>
 

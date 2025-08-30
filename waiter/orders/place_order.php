@@ -5,11 +5,11 @@ require_once('../../includes/auth.php');
 
 $waiter_id = $_SESSION['user']['id'];
 
-$sql = "SELECT o.id, t.table_no, o.order_time
-        FROM restaurant_orders o
-        LEFT JOIN restaurant_tables t ON o.table_id = t.id
+$sql = "SELECT o.id, '-' AS table_no, o.created_at AS order_time
+        FROM orders o
         WHERE o.waiter_id = $waiter_id
-        ORDER BY o.order_time DESC";
+        ORDER BY o.created_at DESC";
+
 
 $orders = $conn->query($sql);
 ?>

@@ -34,3 +34,8 @@ CREATE TABLE order_items (
   FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   FOREIGN KEY (menu_id) REFERENCES menu_items(id) ON DELETE CASCADE
 );
+
+CREATE TABLE restaurant_tables (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  table_no VARCHAR(10) NOT NULL
+);

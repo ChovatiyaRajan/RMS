@@ -4,10 +4,10 @@ require '../../includes/header.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $name = $_POST['name'];
-  $category = $_POST['category'];
-  $price = $_POST['price'];
+  $price = $_POST['price']; 
   $description = $_POST['description'];
   $image = '';
+
 
   // Image upload
   if ($_FILES['image']['name']) {
@@ -17,8 +17,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $image = $imgName;
   }
 
-  $stmt = $conn->prepare("INSERT INTO menu (name, category, price, description, image) VALUES (?, ?, ?, ?, ?)");
-  $stmt->bind_param("ssdss", $name, $category, $price, $description, $image);
+  $stmt = $conn->prepare("INSERT INTO menu_items (name, price, description, image) VALUES (?, ?, ?, ?)");
+  $stmt->bind_param("sdss", $name, $price, $description, $image);
+  
   $stmt->execute();
 
   header("Location: index.php");
